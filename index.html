@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubai_Mobile | Smartfonlar we Mobil Hyzmatlar</title>
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --card: #ffffff;
+            --soft: #eef1f5;
+            --navy: #0f2544;
+            --navy-deep: #09182e;
+            --amber: #f2741f;
+            --amber-dark: #d15b0c;
+            --text: #111827;
+            --muted: #5b6575;
+            --border: #e2e7ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 90% 5%, rgba(242, 116, 31, 0.11), transparent 36%),
+                radial-gradient(circle at 10% 15%, rgba(15, 37, 68, 0.08), transparent 38%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Üst Navigasyon */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(246, 247, 249, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand-img {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: var(--navy);
+        }
+
+        .brand span {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Dünya İkonu Dil Menüsü */
+        .lang-box {
+            position: relative;
+        }
+
+        .lang-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--navy);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .lang-trigger:hover,
+        .lang-box.open .lang-trigger {
+            border-color: var(--amber);
+            box-shadow: 0 6px 18px rgba(242, 116, 31, 0.14);
+        }
+
+        .globe {
+            width: 18px;
+            height: 18px;
+            stroke: var(--amber);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .lang-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            width: 168px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: 0 18px 36px rgba(15, 37, 68, 0.14);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all 0.2s ease;
+        }
+
+        .lang-box:hover .lang-menu,
+        .lang-box.open .lang-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-opt {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 9px 12px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .lang-opt:hover {
+            background: var(--soft);
+        }
+
+        .lang-opt.active {
+            background: rgba(242, 116, 31, 0.12);
+            color: var(--amber-dark);
+            font-weight: 700;
+        }
+
+        .lang-opt .mark {
+            opacity: 0;
+            color: var(--amber-dark);
+            font-weight: 800;
+        }
+
+        .lang-opt.active .mark {
+            opacity: 1;
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+
+        .btn-amber:hover {
+            background: var(--amber-dark);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            padding: 40px 0 24px;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 38px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 30px;
+            align-items: center;
+            box-shadow: 0 14px 36px rgba(15, 37, 68, 0.05);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 37, 68, 0.07);
+            color: var(--navy);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .badge i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--amber);
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.85rem, 4vw, 2.65rem);
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 24px;
+            max-width: 560px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 13px 22px;
+            border-radius: 13px;
+            transition: background 0.2s;
+        }
+
+        .btn-navy:hover {
+            background: var(--navy-deep);
+        }
+
+        .btn-light {
+            background: var(--soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 13px 20px;
+            border-radius: 13px;
+        }
+
+        .btn-light:hover {
+            border-color: var(--amber);
+        }
+
+        /* Sağ Bilgi Paneli */
+        .spec-box {
+            background: var(--navy);
+            color: #fff;
+            border-radius: 22px;
+            padding: 24px;
+        }
+
+        .spec-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            margin-bottom: 14px;
+        }
+
+        .spec-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .spec-head strong {
+            display: block;
+            font-size: 1.05rem;
+        }
+
+        .spec-head span {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .spec-row {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spec-row small {
+            display: block;
+            font-size: 0.74rem;
+            color: #94a3b8;
+        }
+
+        .spec-row strong {
+            font-size: 0.94rem;
+            color: #fff;
+        }
+
+        /* Özellik Kartları */
+        .section {
+            padding: 24px 0;
+        }
+
+        .sec-header {
+            margin-bottom: 18px;
+        }
+
+        .sec-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .sec-header p {
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--amber);
+        }
+
+        .tag-num {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--amber-dark);
+            background: rgba(242, 116, 31, 0.12);
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.89rem;
+            color: var(--muted);
+        }
+
+        /* İletişim ve Adres */
+        .contact-grid {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .place-card {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .place-pill {
+            display: inline-block;
+            background: var(--navy);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .place-card h3 {
+            font-size: 1.18rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .place-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .tt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            padding: 10px 16px;
+            border-radius: 11px;
+        }
+
+        .tt-btn:hover {
+            background: var(--navy-deep);
+        }
+
+        .tt-icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .phones-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .phone-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .phone-link {
+            text-decoration: none;
+            color: var(--navy);
+        }
+
+        .phone-link span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .phone-link strong {
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .phone-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chip {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .chip.call {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #fff;
+        }
+
+        footer {
+            margin-top: 38px;
+            padding: 22px 0 36px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        footer a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(70px);
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: 0.25s ease;
+            z-index: 250;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 840px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+                padding: 24px 18px;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                padding: 22px 18px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .btn-amber {
+                display: none;
+            }
+            .phone-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .phone-btns {
+                width: 100%;
+            }
+            .chip {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="Dubai_Mobile" class="brand-img" onerror="this.style.display='none'">
+                <div>
+                    <strong>Dubai_Mobile</strong>
+                    <span data-i18n="brandSub">Smartfon söwdasy we hyzmatlar</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <div class="lang-box" id="langBox">
+                    <button type="button" class="lang-trigger" id="langTrigger" aria-label="Dil saýla">
+                        <svg class="globe" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span id="langLabel">TK</span>
+                    </button>
+
+                    <div class="lang-menu" role="menu">
+                        <button type="button" class="lang-opt active" data-lang="tk">
+                            <span>Türkmençe</span>
+                            <span class="mark">✓</span>
+                        </button>
+                        <button type="button" class="lang-opt" data-lang="ru">
+                            <span>Русский</span>
+                            <span class="mark">✓</span>
+                        </button>
+                        <button type="button" class="lang-opt" data-lang="en">
+                            <span>English</span>
+                            <span class="mark">✓</span>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#habarlas" class="btn-amber" data-i18n="navCall">Habarlaşmak</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-card">
+                <div>
+                    <span class="badge"><i></i> <span data-i18n="heroBadge">Optowoy Podwal • 79-njy Magazyn</span></span>
+                    <h1 data-i18n="heroTitle">Täze smartfonlaryň iň özüne çekiji saýlawy Dubai_Mobile-da!</h1>
+                    <p data-i18n="heroDesc">
+                        Gözüňizi düşüren şol owadan, çalt we güýçli smartfonlar indi Dubai_Mobile-da! @dubai_mobille sahypamyzdaky modelleriň görnüşine we nyrhlaryna seredip, hakyky söwda we göni hyzmat üçin dükanymyza gelip bilersiňiz.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#habarlas" class="btn-navy" data-i18n="heroBtnPrimary">Şol bada jaň ediň</a>
+                        <a href="https://www.tiktok.com/@dubai_mobille" target="_blank" rel="noopener noreferrer" class="btn-light">
+                            <span>TikTok: @dubai_mobille</span>
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="spec-box">
+                    <div class="spec-head">
+                        <img src="logo.png" alt="Dubai_Mobile logo" class="spec-logo" onerror="this.style.display='none'">
+                        <div>
+                            <strong>Dubai_Mobile</strong>
+                            <span>@dubai_mobille</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-row">
+                        <small data-i18n="specPlaceLabel">Salgy</small>
+                        <strong data-i18n="specPlaceVal">Optowoy Podwal, 79-njy Magazyn</strong>
+                    </div>
+                    <div class="spec-row">
+                        <small data-i18n="specPhone1Label">1-nji belgi</small>
+                        <strong>+993 61 35-05-32</strong>
+                    </div>
+                    <div class="spec-row">
+                        <small data-i18n="specPhone2Label">2-nji belgi</small>
+                        <strong>+993 65 26-00-01</strong>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="sec-header">
+                <h2 data-i18n="secTitle">Näme üçin Dubai_Mobile saýlanýar?</h2>
+                <p data-i18n="secSub">Güýçli modeller, açyk nyrhlar we ynamly hyzmat</p>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <span class="tag-num">01</span>
+                    <h3 data-i18n="f1Title">Ajaýyp kamera we ýokary tizlik</h3>
+                    <p data-i18n="f1Desc">Köp müşderiniň gözüni düşüren flagman we döwrebap smartfonlaryň giň saýlawy — surat, wideo we gündelik tizlik üçin iň gowy görnüşler.</p>
+                </article>
+
+                <article class="card">
+                    <span class="tag-num">02</span>
+                    <h3 data-i18n="f2Title">Göni görkezme we açyk bahalar</h3>
+                    <p data-i18n="f2Desc">@dubai_mobille sahypamyzda modelleriň özüni we nyrhlaryny göni görýärsiňiz — hiç hili gizlinlik ýok, her zat düşnükli we anyk.</p>
+                </article>
+
+                <article class="card">
+                    <span class="tag-num">03</span>
+                    <h3 data-i18n="f3Title">Ynamly söwda we aňsat ýol</h3>
+                    <p data-i18n="f3Desc">Optowoy Podwal, 79-njy Magazyn salgysynda sizi ýyly garşylaýarys — islendik modeli soramak üçin bir jaň ýeterlik.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="habarlas" class="section">
+            <div class="contact-grid">
+                <div class="place-card">
+                    <span class="place-pill" data-i18n="locPill">Biziň salgysyz</span>
+                    <h3 data-i18n="locTitle">Optowoy Podwal, 79-njy Magazyn</h3>
+                    <p data-i18n="locDesc">
+                        Halan modeliňizi anyklamak, barlygyny soramak ýa-da dükanymyza gelmek üçin şu belgiler arkaly göni habarlaşyň — size iň laýyk telefony saýlamaga kömek ederis.
+                    </p>
+                    <a href="https://www.tiktok.com/@dubai_mobille" target="_blank" rel="noopener noreferrer" class="tt-btn">
+                        <svg class="tt-icon" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                        <span>@dubai_mobille</span>
+                    </a>
+                </div>
+
+                <div class="phones-col">
+                    <div class="phone-card">
+                        <a href="tel:+99361350532" class="phone-link">
+                            <span data-i18n="p1Label">Telefon 1</span>
+                            <strong>+993 61 35-05-32</strong>
+                        </a>
+                        <div class="phone-btns">
+                            <a href="tel:+99361350532" class="chip call" data-i18n="callTxt">Jaň et</a>
+                            <button type="button" class="chip" onclick="copyPhone('+99361350532')" data-i18n="copyTxt">Göçür</button>
+                        </div>
+                    </div>
+
+                    <div class="phone-card">
+                        <a href="tel:+99365260001" class="phone-link">
+                            <span data-i18n="p2Label">Telefon 2</span>
+                            <strong>+993 65 26-00-01</strong>
+                        </a>
+                        <div class="phone-btns">
+                            <a href="tel:+99365260001" class="chip call" data-i18n="callTxt">Jaň et</a>
+                            <button type="button" class="chip" onclick="copyPhone('+99365260001')" data-i18n="copyTxt">Göçür</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 Dubai_Mobile</span>
+            <div>
+                <a href="https://www.tiktok.com/@dubai_mobille" target="_blank" rel="noopener noreferrer">@dubai_mobille</a>
+                <span> • </span>
+                <span data-i18n="footAddr">Optowoy Podwal, 79-njy Magazyn</span>
+            </div>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">Göçürildi</div>
+
+    <script>
+        const dict = {
+            tk: {
+                code: "TK",
+                brandSub: "Smartfon söwdasy we hyzmatlar",
+                navCall: "Habarlaşmak",
+                heroBadge: "Optowoy Podwal • 79-njy Magazyn",
+                heroTitle: "Täze smartfonlaryň iň özüne çekiji saýlawy Dubai_Mobile-da!",
+                heroDesc: "Gözüňizi düşüren şol owadan, çalt we güýçli smartfonlar indi Dubai_Mobile-da! @dubai_mobille sahypamyzdaky modelleriň görnüşine we nyrhlaryna seredip, hakyky söwda we göni hyzmat üçin dükanymyza gelip bilersiňiz.",
+                heroBtnPrimary: "Şol bada jaň ediň",
+                specPlaceLabel: "Salgy",
+                specPlaceVal: "Optowoy Podwal, 79-njy Magazyn",
+                specPhone1Label: "1-nji belgi",
+                specPhone2Label: "2-nji belgi",
+                secTitle: "Näme üçin Dubai_Mobile saýlanýar?",
+                secSub: "Güýçli modeller, açyk nyrhlar we ynamly hyzmat",
+                f1Title: "Ajaýyp kamera we ýokary tizlik",
+                f1Desc: "Köp müşderiniň gözüni düşüren flagman we döwrebap smartfonlaryň giň saýlawy — surat, wideo we gündelik tizlik üçin iň gowy görnüşler.",
+                f2Title: "Göni görkezme we açyk bahalar",
+                f2Desc: "@dubai_mobille sahypamyzda modelleriň özüni we nyrhlaryny göni görýärsiňiz — hiç hili gizlinlik ýok, her zat düşnükli we anyk.",
+                f3Title: "Ynamly söwda we aňsat ýol",
+                f3Desc: "Optowoy Podwal, 79-njy Magazyn salgysynda sizi ýyly garşylaýarys — islendik modeli soramak üçin bir jaň ýeterlik.",
+                locPill: "Biziň salgysyz",
+                locTitle: "Optowoy Podwal, 79-njy Magazyn",
+                locDesc: "Halan modeliňizi anyklamak, barlygyny soramak ýa-da dükanymyza gelmek üçin şu belgiler arkaly göni habarlaşyň — size iň laýyk telefony saýlamaga kömek ederis.",
+                p1Label: "Telefon 1",
+                p2Label: "Telefon 2",
+                callTxt: "Jaň et",
+                copyTxt: "Göçür",
+                footAddr: "Optowoy Podwal, 79-njy Magazyn",
+                copied: "Belgi göçürildi"
+            },
+            ru: {
+                code: "RU",
+                brandSub: "Продажа смартфонов и аксессуаров",
+                navCall: "Контакты",
+                heroBadge: "Оптовый подвал • Магазин №79",
+                heroTitle: "Яркий выбор крутых смартфонов в Dubai_Mobile!",
+                heroDesc: "Те самые стильные, шустрые и статусные модели, которые цепляют взгляд с первых секунд. Смотрите обзоры на @dubai_mobille и приходите в магазин за удачной покупкой.",
+                heroBtnPrimary: "Позвонить сейчас",
+                specPlaceLabel: "Адрес",
+                specPlaceVal: "Оптовый подвал, Магазин №79",
+                specPhone1Label: "Номер 1",
+                specPhone2Label: "Номер 2",
+                secTitle: "Почему покупатели выбирают Dubai_Mobile?",
+                secSub: "Топовые модели, прозрачные цены и живой сервис",
+                f1Title: "Мощные камеры и высокая скорость",
+                f1Desc: "Подборка востребованных и современных смартфонов для чётких кадров, плавной работы и ежедневного комфорта.",
+                f2Title: "Честные цены и обзоры в TikTok",
+                f2Desc: "На @dubai_mobille видно реальный вид устройств и цены — всё открыто, без лишних слов и сюрпризов.",
+                f3Title: "Надёжный магазин рядом",
+                f3Desc: "Ждём вас в Оптовом подвале, Магазин №79 — поможем подобрать модель и ответим на любой вопрос.",
+                locPill: "Наш адрес",
+                locTitle: "Оптовый подвал, Магазин №79",
+                locDesc: "Позвоните по любому из номеров ниже, чтобы уточнить наличие приглянувшейся модели и договориться о визите.",
+                p1Label: "Телефон 1",
+                p2Label: "Телефон 2",
+                callTxt: "Позвонить",
+                copyTxt: "Копировать",
+                footAddr: "Оптовый подвал, Магазин №79",
+                copied: "Номер скопирован"
+            },
+            en: {
+                code: "EN",
+                brandSub: "Smartphones & Mobile Retail",
+                navCall: "Contact",
+                heroBadge: "Wholesale Basement • Shop No. 79",
+                heroTitle: "Eye-catching smartphones & great deals at Dubai_Mobile!",
+                heroDesc: "Standout devices built for sharp cameras, fast performance, and everyday confidence. Check out @dubai_mobille and come get a phone you will love using every day.",
+                heroBtnPrimary: "Call Right Now",
+                specPlaceLabel: "Location",
+                specPlaceVal: "Optowoy Podwal, Shop No. 79",
+                specPhone1Label: "Phone 1",
+                specPhone2Label: "Phone 2",
+                secTitle: "Why People Choose Dubai_Mobile",
+                secSub: "Standout devices, clear pricing, and direct support",
+                f1Title: "Sharp Cameras & Fast Performance",
+                f1Desc: "Popular and modern smartphones chosen for crisp photos, smooth speed, and dependable daily power.",
+                f2Title: "Real Look & Clear Prices on TikTok",
+                f2Desc: "See featured phones and prices straight on @dubai_mobille — straightforward, transparent, and easy to compare.",
+                f3Title: "Trusted Store & Easy Location",
+                f3Desc: "Visit us at Optowoy Podwal, Shop No. 79 — one quick call is all it takes to check your favorite model.",
+                locPill: "Store Location",
+                locTitle: "Optowoy Podwal, Shop No. 79",
+                locDesc: "Call either number below to check stock, ask about a specific phone, or plan your visit to the store.",
+                p1Label: "Phone 1",
+                p2Label: "Phone 2",
+                callTxt: "Call",
+                copyTxt: "Copy",
+                footAddr: "Optowoy Podwal, Shop No. 79",
+                copied: "Number copied"
+            }
+        };
+
+        let curLang = "tk";
+        const langBox = document.getElementById("langBox");
+        const langTrigger = document.getElementById("langTrigger");
+        const langOpts = document.querySelectorAll(".lang-opt");
+        const langLabel = document.getElementById("langLabel");
+
+        function switchLang(lang) {
+            if (!dict[lang]) return;
+            curLang = lang;
+            document.documentElement.lang = lang;
+            langLabel.textContent = dict[lang].code;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const k = el.getAttribute("data-i18n");
+                if (dict[lang][k]) {
+                    el.textContent = dict[lang][k];
+                }
+            });
+
+            langOpts.forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+            });
+
+            langBox.classList.remove("open");
+        }
+
+        langTrigger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            langBox.classList.toggle("open");
+        });
+
+        langOpts.forEach(btn => {
+            btn.addEventListener("click", () => {
+                switchLang(btn.getAttribute("data-lang"));
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!langBox.contains(e.target)) {
+                langBox.classList.remove("open");
+            }
+        });
+
+        function showMsg(txt) {
+            const toast = document.getElementById("toast");
+            toast.textContent = txt;
+            toast.classList.add("show");
+            clearTimeout(window.__tTimer);
+            window.__tTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+
+        async function copyPhone(val) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(val);
+                } else {
+                    const inp = document.createElement("input");
+                    inp.value = val;
+                    document.body.appendChild(inp);
+                    inp.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(inp);
+                }
+                showMsg(dict[curLang].copied + ": " + val);
+            } catch {
+                showMsg(val);
+            }
+        }
+    </script>
+</body>
+</html>
